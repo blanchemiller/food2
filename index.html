@@ -77,7 +77,6 @@
 </style>
 </head>
 <body class="bg-[#F8F6FA] text-[#30253A] min-h-screen pb-20 flex flex-col items-center justify-center">
-
   <!-- شاشة التحميل التلقائي مع اللوجو النابض -->
   <div id="autoLoginLoader" class="fixed inset-0 bg-[#F8F6FA] z-50 flex flex-col items-center justify-center p-4">
     <div class="animate-heart-only mb-4 w-20 h-20 flex items-center justify-center">
@@ -85,7 +84,6 @@
     </div>
     <p class="text-xs font-bold text-[#107EAF]">جاري تجهيز بياناتك... 💚</p>
   </div>
-
   <!-- 1. شاشة تسجيل دخول الحالة -->
   <div id="authOverlay" class="fixed inset-0 bg-[#30253A]/60 backdrop-blur-md z-40 flex items-center justify-center p-4 hidden">
     <div class="bg-white rounded-[2rem] shadow-2xl max-w-sm w-full p-7 text-center border border-slate-100 relative overflow-hidden flex flex-col items-center">
@@ -103,38 +101,32 @@
           <span class="bg-[#F8F6FA] px-1 py-1 rounded-lg border border-slate-100 flex items-center justify-center gap-0.5 whitespace-nowrap">💧 الترطيب اليومي</span>
           <span class="bg-[#F8F6FA] px-1 py-1 rounded-lg border border-slate-100 flex items-center justify-center gap-0.5 whitespace-nowrap">🍽️ مواعيد الوجبات</span>
         </div>
-
         <!-- الصف الثاني: 3 شارات -->
         <div class="grid grid-cols-3 gap-1 text-[9.5px] text-slate-600 font-semibold mb-2">
           <span class="bg-[#F8F6FA] px-1 py-1 rounded-lg border border-slate-100 flex items-center justify-center gap-0.5 whitespace-nowrap">🥩 كمية البروتين</span>
           <span class="bg-[#F8F6FA] px-1 py-1 rounded-lg border border-slate-100 flex items-center justify-center gap-0.5 whitespace-nowrap">🌙 جودة النوم</span>
           <span class="bg-[#F8F6FA] px-1 py-1 rounded-lg border border-slate-100 flex items-center justify-center gap-0.5 whitespace-nowrap">🍯 السكريات والبدائل</span>
         </div>
-
         <!-- شارة متابعة يومية متكاملة -->
         <div class="mt-3 flex justify-center">
           <span class="bg-[#107EAF]/5 text-[#107EAF] px-3.5 py-1.5 rounded-xl border border-[#107EAF]/15 flex items-center justify-center gap-1.5 text-[10px] font-bold">
-            🎯 متابعة يومية متكاملة
+            📋 متابعة يومية متكاملة
           </span>
         </div>
       </div>
-
       <!-- اللوجو النابض مكاناً للقلب -->
       <div class="my-3 flex items-center justify-center w-full">
         <div class="animate-heart-only w-20 h-20 flex items-center justify-center">
           <img src="logo.png" alt="Logo" class="max-h-full max-w-full object-contain" onerror="this.style.display='none'">
         </div>
       </div>
-
       <h2 class="font-bold text-lg text-[#30253A] mb-1">تسجيل المتابعة</h2>
       <p class="text-xs text-slate-400 mb-5">أدخل الكود الخاص بك للمتابعة</p>
-
       <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3.5 w-full">
         <div class="relative">
           <input type="text" id="userCode" placeholder="أدخل الكود" required
             class="w-full px-4 py-3 text-center text-sm font-semibold rounded-2xl border border-slate-200 bg-[#F8F6FA]/50 focus:outline-none focus:border-[#107EAF] focus:bg-white focus:ring-4 focus:ring-[#107EAF]/10 transition-all">
         </div>
-
         <!-- خانة تذكرني للموبايل -->
         <div class="flex items-center gap-2 px-1 text-right">
           <input type="checkbox" id="rememberMe" class="w-4 h-4 accent-[#107EAF] rounded cursor-pointer">
@@ -152,10 +144,8 @@
       <p class="text-[11px] text-slate-400 mt-5">بوابة المتابعة اليومية الآمنة 🔒</p>
     </div>
   </div>
-
   <!-- 2. محتوى واجهتك الأساسية بالكامل -->
   <div id="appContent" class="hidden w-full">
-
    <header class="bg-white border-b border-slate-200 shadow-xs sticky top-0 z-30">
       <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between">
         
@@ -166,25 +156,20 @@
             <img id="logoImg" src="logo.png" alt="شعار التطبيق" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('logoPlaceholder').style.display='flex';">
             <div id="logoPlaceholder" class="w-full h-full text-[10px] text-slate-400 font-bold items-center justify-center hidden">الشعار</div>
           </div>
-
           <!-- العنوان متحرك مسافة جيدة لإعطائه مساحة -->
           <div class="flex flex-col justify-center">
             <h1 class="font-black text-xl sm:text-2xl tracking-tight text-[#30253A] leading-tight">المتابعة اليومية</h1>
             <p id="welcomeUser" class="text-xs text-[#107EAF] font-bold mt-1.5 leading-none">أهلاً بك 💚</p>
           </div>
         </div>
-
         <!-- زر الخروج على اليسار -->
         <div class="flex items-center">
           <button onclick="logout()" class="text-xs bg-slate-100 text-slate-600 font-bold px-3 py-2 rounded-xl hover:bg-slate-200 transition-all">خروج</button>
         </div>
-
       </div>
     </header>
-
     <!-- Main Container -->
     <main class="max-w-xl mx-auto px-4 mt-4 space-y-4">
-
       <!-- 1. أسبوع المتابعة -->
       <section class="bg-white border border-[#E8DCE8] rounded-2xl p-4 shadow-sm space-y-3">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
@@ -198,16 +183,13 @@
             0 أيام مسجلة
           </div>
         </div>
-
         <div class="flex items-center justify-between bg-[#F8F6FA] p-1.5 rounded-xl border border-slate-200/60">
           <button id="prevDays" class="w-8 h-8 rounded-lg bg-white shadow-xs text-[#C93A8C] border border-[#C93A8C]/20 font-black flex items-center justify-center hover:bg-[#FBEAF3] transition active:scale-95">›</button>
           <span class="text-xs font-bold text-slate-700" id="weekRangeIndicator">فترة المتابعة</span>
           <button id="nextDays" class="w-8 h-8 rounded-lg bg-white shadow-xs text-[#C93A8C] border border-[#C93A8C]/20 font-black flex items-center justify-center hover:bg-[#FBEAF3] transition active:scale-95">‹</button>
         </div>
-
         <div class="grid grid-cols-7 gap-1.5" id="calendar"></div>
       </section>
-
       <!-- 2. تقرير اليوم -->
       <section class="bg-white border border-[#E8DCE8] rounded-2xl p-4 shadow-sm space-y-3">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
@@ -219,7 +201,6 @@
           </div>
           <span id="saveStatus" class="text-xs font-bold px-2.5 py-0.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200">لم يتم التسجيل 📝</span>
         </div>
-
         <form id="dailyForm" class="space-y-3">
           
           <!-- Activity Field -->
@@ -244,7 +225,6 @@
               </label>
             </div>
           </div>
-
           <!-- Water Field -->
           <div class="p-3 rounded-xl border border-slate-200 bg-[#FAFAFC] space-y-2">
             <label class="block font-extrabold text-xs text-[#762454]">💧 شرب المياه</label>
@@ -271,7 +251,6 @@
               </label>
             </div>
           </div>
-
           <!-- Meals, Protein, Sweets Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <!-- Meals Commitment -->
@@ -292,7 +271,6 @@
                 </label>
               </div>
             </div>
-
             <!-- Protein & Sweets Column -->
             <div class="space-y-2.5">
               <div class="p-3 rounded-xl border border-slate-200 bg-[#FAFAFC] space-y-1.5">
@@ -308,7 +286,6 @@
                   </label>
                 </div>
               </div>
-
               <div class="p-3 rounded-xl border border-slate-200 bg-[#FAFAFC] space-y-1.5">
                 <label class="block font-extrabold text-xs text-[#762454]">🍫 السكريات والحلويات</label>
                 <div class="grid grid-cols-2 gap-1.5">
@@ -324,7 +301,6 @@
               </div>
             </div>
           </div>
-
           <!-- Sleep Quality -->
           <div class="p-3 rounded-xl border border-slate-200 bg-[#FAFAFC] space-y-2">
             <label class="block font-extrabold text-xs text-[#762454]">😴 جودة النوم</label>
@@ -343,7 +319,6 @@
               </label>
             </div>
           </div>
-
           <!-- Difficulties -->
           <div class="p-3 rounded-xl border border-slate-200 bg-[#FAFAFC] space-y-2">
             <label class="block font-extrabold text-xs text-[#762454]">🧩 أكبر صعوبة واجهتك؟</label>
@@ -374,19 +349,16 @@
               </label>
             </div>
           </div>
-
           <!-- Other Difficulty details -->
           <div id="otherDifficultyWrap" class="hidden space-y-1">
             <label class="block font-bold text-xs text-slate-700">تفاصيل السبب الآخر:</label>
             <textarea id="otherDifficulty" name="otherDifficulty" rows="2" placeholder="اكتبي تفاصيل السبب الآخر هنا..." class="w-full p-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-[#C93A8C] outline-none min-h-[50px] resize-y break-words"></textarea>
           </div>
-
           <!-- Daily Notes -->
           <div class="p-3 rounded-xl border border-slate-200 bg-[#FAFAFC] space-y-1.5">
             <label for="dailyNotes" class="block font-extrabold text-xs text-[#762454]">📝 ملاحظات إضافية</label>
             <textarea id="dailyNotes" name="dailyNotes" placeholder="اكتبي أي ملاحظات عن يومك..." class="w-full p-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-[#C93A8C] outline-none min-h-[50px] resize-y"></textarea>
           </div>
-
           <!-- Form Action Buttons -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
             <button type="button" id="saveDayBtn" class="w-full bg-[#FBEAF3] hover:bg-[#F4D3E6] text-[#762454] border border-[#C93A8C]/30 font-bold py-2.5 px-3 rounded-xl transition active:scale-95 flex items-center justify-center gap-2 text-xs shadow-xs">
@@ -397,12 +369,10 @@
             </button>
           </div>
         </form>
-
         <!-- CREATIVE DAILY REPORT CARD PREVIEW -->
         <div id="reportBox" class="hidden mt-4 p-4 rounded-2xl bg-gradient-to-br from-[#FBEAF3]/70 via-white to-sky-50 border-2 border-[#C93A8C]/30 shadow-lg space-y-3 relative overflow-hidden">
           <div class="absolute -top-10 -left-10 w-32 h-32 bg-[#C93A8C]/10 rounded-full blur-xl pointer-events-none"></div>
           <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-[#107EAF]/10 rounded-full blur-xl pointer-events-none"></div>
-
           <div id="dailyImageContainer" class="space-y-3 bg-transparent">
             <div class="flex items-center justify-between border-b border-[#C93A8C]/20 pb-2.5 relative z-10">
               <div class="flex items-center gap-2">
@@ -414,23 +384,19 @@
               </div>
               <span id="cardPatientName" class="text-[9px] bg-white text-[#C93A8C] border border-[#C93A8C]/30 px-2 py-0.5 rounded-full font-extrabold shadow-2xs">اسم المريض</span>
             </div>
-
             <!-- Visual Badges Grid for Daily Card -->
             <div id="dailyVisualBadges" class="grid grid-cols-2 sm:grid-cols-3 gap-2 relative z-10"></div>
-
             <!-- Difficulty Box in UI -->
             <div id="dailyCardDifficultyWrap" class="hidden bg-[#FFFBFA] border border-red-100 p-2.5 rounded-xl relative z-10">
               <p class="text-[10px] font-extrabold text-red-600 mb-0.5">⚠️ الصعوبات:</p>
               <p id="dailyCardDifficultyText" class="text-[11px] text-slate-700 whitespace-pre-wrap break-words [overflow-wrap:anywhere]"></p>
             </div>
-
             <!-- Daily Notes Box if exists -->
             <div id="dailyCardNotesWrap" class="hidden bg-white/90 border border-slate-200 p-2.5 rounded-xl relative z-10">
               <p class="text-[10px] font-extrabold text-[#762454] mb-0.5">📝 ملاحظاتك:</p>
               <p id="dailyCardNotesText" class="text-[11px] text-slate-700 italic whitespace-pre-wrap break-words [overflow-wrap:anywhere]"></p>
             </div>
           </div>
-
           <div class="flex gap-2 pt-1 relative z-10">
             <button type="button" id="shareBtn" class="flex-1 bg-[#107EAF] hover:bg-[#0E6C97] text-white font-bold py-2 px-3 rounded-xl text-xs transition shadow-sm flex items-center justify-center gap-1.5">
               <span>📤 مشاركة الصورة</span>
@@ -442,7 +408,6 @@
           <p id="shareNote" class="text-[11px] text-[#762454] text-center relative z-10"></p>
         </div>
       </section>
-
       <!-- 3. تقرير المتابعة الاسبوعي -->
       <section class="bg-white border-2 border-[#107EAF]/30 rounded-2xl p-4 shadow-sm space-y-3 brand-gradient-soft">
         <div class="flex items-center justify-between border-b border-slate-200/60 pb-2.5">
@@ -458,107 +423,229 @@
         </div>
       </section>
     </main>
-
   </div>
-
   <!-- DIGITAL JOURNAL BOOK MODAL -->
-  <div id="journalModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-6 hidden">
-    <div class="bg-[#FCFBFC] w-full max-w-2xl rounded-2xl border-4 border-[#C93A8C]/30 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+  <div id="journalModal" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-2 sm:p-5 hidden">
+    <div class="bg-[#FCFBFC] w-full max-w-2xl rounded-2xl border-4 border-[#C93A8C]/30 shadow-2xl overflow-hidden flex flex-col min-h-0 max-h-[94vh]">
       
-      <div class="brand-gradient text-white p-4 flex items-center justify-between relative">
-        <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-white/10 rounded-full blur-md"></div>
+      <div class="brand-gradient text-white px-3 py-2.5 flex items-center justify-between relative shrink-0">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-white/10 rounded-full blur-md pointer-events-none"></div>
         <div>
           <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded font-bold uppercase">نظرة شاملة على يومياتك وعاداتك الغذائية 📖</span>
-          <h3 id="bookTitleRange" class="font-black text-sm sm:text-base mt-1">التقرير الاسبوعي</h3>
+          <h3 id="bookTitleRange" class="font-black text-sm mt-1">التقرير الاسبوعي</h3>
         </div>
         <button type="button" id="closeJournalModal" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white font-bold flex items-center justify-center text-base transition">✕</button>
       </div>
-
-      <div class="bg-[#FBEAF3]/50 px-4 py-2.5 border-b border-[#C93A8C]/20 grid grid-cols-3 gap-2 text-center">
-        <div class="bg-white p-2 rounded-xl border border-[#C93A8C]/20 shadow-2xs">
-          <span class="block text-[10px] text-slate-500 font-bold">الأيام المسجلة</span>
-          <span id="bookStatDays" class="text-xs font-black text-[#762454]">0 / 7</span>
+      <div class="bg-white px-2 py-1.5 border-b border-slate-200 shrink-0">
+        <div class="grid grid-cols-2 items-center gap-1.5">
+          <div class="flex items-center gap-1 min-w-0">
+            <label for="reportRangeSelect" class="text-[10px] font-bold text-slate-600 shrink-0">الفترة:</label>
+            <select id="reportRangeSelect" class="min-w-0 flex-1 h-8 px-1 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-700 outline-none focus:ring-2 focus:ring-[#C93A8C]">
+              <option value="visible">الأسبوع المعروض في التقويم</option>
+              <option value="last7">آخر 7 أيام</option>
+              <option value="month">الشهر الحالي</option>
+              <option value="all">كل الأيام</option>
+            </select>
+          </div>
+          <span id="reportSummaryCount" class="text-[9px] sm:text-[11px] font-bold text-[#762454] text-center whitespace-nowrap">المحدد ضمن الفترة: 0 من 0</span>
         </div>
-        <div class="bg-white p-2 rounded-xl border border-[#107EAF]/20 shadow-2xs">
-          <span class="block text-[10px] text-slate-500 font-bold">إجمالي المياه</span>
-          <span id="bookStatWater" class="text-xs font-black text-[#107EAF]">0 مل</span>
-        </div>
-        <div class="bg-white p-2 rounded-xl border border-amber-200 shadow-2xs">
-          <span class="block text-[10px] text-slate-500 font-bold">نسبة الإنجاز</span>
-          <span id="bookStatScore" class="text-xs font-black text-amber-600">0%</span>
+        <div id="reportDayChoices" class="mx-1 mt-1.5 mb-1 flex flex-nowrap gap-1 overflow-x-auto overflow-y-hidden shrink-0 rounded-xl border border-slate-100 bg-slate-50/60 p-1"></div>
+        <div class="grid grid-cols-2 gap-1.5 shrink-0 px-1">
+          <button type="button" id="selectReportDaysBtn" title="تحديد الأيام المسجلة ضمن الفترة المختارة" class="text-[10px] font-bold px-2 py-1.5 rounded-lg bg-[#FBEAF3] text-[#762454] border border-[#C93A8C]/20">تحديد</button>
+          <button type="button" id="clearReportDaysBtn" title="إلغاء تحديد الأيام المسجلة ضمن الفترة المختارة" class="text-[10px] font-bold px-2 py-1.5 rounded-lg bg-white text-slate-600 border border-slate-200">إلغاء</button>
         </div>
       </div>
-
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1 bg-slate-50/50" id="weeklyImageContainer">
+      <div class="p-3 sm:p-4 overflow-y-auto space-y-3 flex-1 min-h-0 bg-slate-50/50" id="weeklyImageContainer">
         <div style="text-align:center; font-weight:800; font-size:14px; color:#C93A8C; padding-bottom:4px; border-bottom:2px solid #E3EBE6;" class="hidden" id="bookExportHeader">
           🌟 التقرير الاسبوعي 🌟
         </div>
         <div id="bookPagesContainer" class="space-y-3"></div>
       </div>
-
-      <div class="p-3 bg-white border-t border-slate-200 flex gap-2">
-        <button type="button" id="shareBookBtn" class="flex-1 brand-gradient text-white font-bold py-2.5 px-3 rounded-xl text-xs transition shadow-md flex items-center justify-center gap-1.5">
+      <div class="p-2.5 bg-white border-t border-slate-200 flex gap-2 shrink-0">
+        <button type="button" id="shareBookBtn" class="flex-1 brand-gradient text-white font-bold py-2.5 px-2 rounded-xl text-[11px] transition shadow-md flex items-center justify-center gap-1">
           <span>📤 مشاركة التقرير الاسبوعي</span>
         </button>
-        <button type="button" id="downloadBookImageBtn" class="flex-1 bg-white hover:bg-slate-100 text-[#762454] border border-[#C93A8C]/30 font-bold py-2.5 px-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+        <button type="button" id="downloadBookImageBtn" class="flex-1 bg-white hover:bg-slate-100 text-[#762454] border border-[#C93A8C]/30 font-bold py-2.5 px-2 rounded-xl text-[11px] transition flex items-center justify-center gap-1">
           <span>📥 حفظ التقرير الاسبوعي</span>
         </button>
       </div>
-      <p id="bookShareNote" class="text-[11px] text-slate-500 text-center pb-2 bg-white"></p>
+      <p id="bookShareNote" class="text-[10px] text-slate-500 text-center pb-1.5 bg-white shrink-0"></p>
     </div>
   </div>
-
   <footer class="text-center text-[11px] text-slate-400 mt-6">
     <p>بوابة المتابعة اليومية الآمنة 🔒</p>
   </footer>
-
   <!-- جافاسكريبت التطبيق الشامل مع خاصية التذكر التلقائي -->
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz_E09e7FlUf_hlAyBXfuCSSoOHHkWBcNhawFQ0WySSynW7ZjNkqJsBFARIbXqjQVzX/exec";
     const SECRET_TOKEN = "MY_SUPER_SECRET_KEY_2026"; 
-
     let currentCode = "";
     let currentPatientName = "";
-
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-
+    const REPORT_SETTINGS_STORAGE_PREFIX = 'daily_health_report_settings_';
+    const VALID_REPORT_RANGES = ['visible', 'last7', 'month', 'all'];
     const state = {
       selectedDate: new Date(today),
       viewAnchorDate: new Date(today),
-      records: {}
+      records: {},
+      reportSelectedKeys: [],
+      reportSelectionInitialized: false,
+      reportRange: 'last7'
     };
-
     const monthNames = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
     const weekdays = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
-
     function dateKey(date) {
       return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
     }
-
     function formatDate(date) {
       return `${weekdays[date.getDay()]} ${date.getDate()} ${monthNames[date.getMonth()]} ${date.getFullYear()}`;
     }
-
     function getLocalStorageKey() {
       return `daily_health_records_${currentCode}`;
     }
-
+    function getReportSettingsStorageKey() {
+      return `${REPORT_SETTINGS_STORAGE_PREFIX}${currentCode}`;
+    }
+    function recordHasData(record) {
+      if (!record || typeof record !== 'object') return false;
+      return Object.values(record).some(value => {
+        if (Array.isArray(value)) return value.length > 0;
+        return value !== null && value !== undefined && String(value).trim() !== '';
+      });
+    }
+    function getSavedRecordKeys() {
+      return Object.keys(state.records || {})
+        .filter(key => /^\d{4}-\d{2}-\d{2}$/.test(key) && recordHasData(state.records[key]))
+        .sort();
+    }
+    function getSelectedReportKeys() {
+      const savedKeys = new Set(getSavedRecordKeys());
+      return [...new Set(state.reportSelectedKeys || [])]
+        .filter(key => savedKeys.has(key))
+        .sort();
+    }
+    function getVisibleCalendarKeys() {
+      const keys = [];
+      for (let i = 0; i < 7; i++) {
+        const date = new Date(state.viewAnchorDate);
+        date.setDate(state.viewAnchorDate.getDate() + i);
+        keys.push(dateKey(date));
+      }
+      return keys;
+    }
+    function getFilteredReportKeys() {
+      const savedKeys = getSavedRecordKeys();
+      switch (state.reportRange) {
+        case 'visible': {
+          const visibleKeys = new Set(getVisibleCalendarKeys());
+          return savedKeys.filter(key => visibleKeys.has(key));
+        }
+        case 'last7': {
+          const startDate = new Date(today);
+          startDate.setDate(startDate.getDate() - 6);
+          const startKey = dateKey(startDate);
+          const endKey = dateKey(today);
+          return savedKeys.filter(key => key >= startKey && key <= endKey);
+        }
+        case 'month': {
+          const currentMonth = dateKey(today).slice(0, 7);
+          return savedKeys.filter(key => key.slice(0, 7) === currentMonth);
+        }
+        case 'all':
+        default:
+          return savedKeys;
+      }
+    }
+    function getReportDayChoiceKeys() {
+      switch (state.reportRange) {
+        case 'visible':
+          return getVisibleCalendarKeys();
+        case 'last7': {
+          const keys = [];
+          const startDate = new Date(today);
+          startDate.setDate(startDate.getDate() - 6);
+          for (let i = 0; i < 7; i++) {
+            const date = new Date(startDate);
+            date.setDate(startDate.getDate() + i);
+            keys.push(dateKey(date));
+          }
+          return keys;
+        }
+        case 'month': {
+          const keys = [];
+          const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+          for (let day = 1; day <= daysInMonth; day++) {
+            keys.push(dateKey(new Date(today.getFullYear(), today.getMonth(), day)));
+          }
+          return keys;
+        }
+        case 'all':
+        default:
+          return getSavedRecordKeys().slice().reverse();
+      }
+    }
+    function getSelectedReportKeysInCurrentRange() {
+      const selectedKeys = new Set(getSelectedReportKeys());
+      return getFilteredReportKeys()
+        .filter(key => selectedKeys.has(key));
+    }
+    function loadReportSettings() {
+      state.reportRange = 'last7';
+      state.reportSelectedKeys = [];
+      state.reportSelectionInitialized = false;
+      if (!currentCode) return;
+      try {
+        const savedSettings = localStorage.getItem(getReportSettingsStorageKey());
+        if (!savedSettings) return;
+        const parsedSettings = JSON.parse(savedSettings);
+        if (
+          !parsedSettings ||
+          typeof parsedSettings !== 'object' ||
+          !VALID_REPORT_RANGES.includes(parsedSettings.range)
+        ) {
+          return;
+        }
+        state.reportRange = parsedSettings.range;
+        state.reportSelectedKeys = Array.isArray(parsedSettings.selectedKeys)
+          ? [...new Set(parsedSettings.selectedKeys.filter(key =>
+              typeof key === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(key)
+            ))]
+          : [];
+        state.reportSelectionInitialized = true;
+      } catch (error) {
+        console.error('تعذر قراءة اختيارات التقرير المحفوظة:', error);
+      }
+    }
+    function saveReportSettings() {
+      if (!currentCode) return;
+      try {
+        localStorage.setItem(
+          getReportSettingsStorageKey(),
+          JSON.stringify({
+            range: state.reportRange,
+            selectedKeys: getSelectedReportKeys()
+          })
+        );
+      } catch (error) {
+        console.error('تعذر حفظ اختيارات التقرير:', error);
+      }
+    }
     function loadFromLocalStorage() {
       try {
         const saved = localStorage.getItem(getLocalStorageKey());
-        state.records = saved ? JSON.parse(saved) : {};
+        const parsed = saved ? JSON.parse(saved) : {};
+        state.records = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
       } catch (e) {
         state.records = {};
       }
+      loadReportSettings();
     }
-
     function saveToLocalStorage() {
       try {
         localStorage.setItem(getLocalStorageKey(), JSON.stringify(state.records));
       } catch (e) {}
     }
-
     // --- فحص الذاكرة عند فتح الصفحة للدخول التلقائي ---
     window.addEventListener('DOMContentLoaded', async () => {
       const savedCode = localStorage.getItem('saved_patient_code');
@@ -566,11 +653,9 @@
         try {
           const response = await fetch(`${WEB_APP_URL}?token=${SECRET_TOKEN}&action=verify&code=${encodeURIComponent(savedCode)}`);
           const result = await response.json();
-
           if (result.success) {
             currentCode = savedCode;
             currentPatientName = result.name || "مريض";
-
             document.getElementById('autoLoginLoader').style.display = 'none';
             document.getElementById('authOverlay').style.display = 'none';
             document.getElementById('appContent').classList.remove('hidden');
@@ -578,7 +663,6 @@
             
             loadFromLocalStorage();
             syncFromServerToLocal();
-
             renderCalendar();
             selectDate(today);
             return;
@@ -586,7 +670,6 @@
         } catch (e) {
           currentCode = savedCode;
           currentPatientName = localStorage.getItem('saved_patient_name') || "مريض";
-
           document.getElementById('autoLoginLoader').style.display = 'none';
           document.getElementById('authOverlay').style.display = 'none';
           document.getElementById('appContent').classList.remove('hidden');
@@ -597,32 +680,25 @@
           return;
         }
       }
-
       document.getElementById('autoLoginLoader').style.display = 'none';
       document.getElementById('authOverlay').style.display = 'flex';
     });
-
     async function handleLogin(event) {
       event.preventDefault();
       const codeInput = document.getElementById('userCode').value.trim();
       const rememberMe = document.getElementById('rememberMe').checked;
       const errorMsg = document.getElementById('loginError');
       const btn = document.getElementById('loginBtn');
-
       if (!codeInput) return;
-
       btn.disabled = true;
       btn.innerText = "جاري التحقق...";
       errorMsg.classList.add('hidden');
-
       try {
         const response = await fetch(`${WEB_APP_URL}?token=${SECRET_TOKEN}&action=verify&code=${encodeURIComponent(codeInput)}`);
         const result = await response.json();
-
         if (result.success) {
           currentCode = codeInput;
           currentPatientName = result.name || "مريض";
-
           if (rememberMe) {
             localStorage.setItem('saved_patient_code', currentCode);
             localStorage.setItem('saved_patient_name', currentPatientName);
@@ -630,14 +706,12 @@
             localStorage.removeItem('saved_patient_code');
             localStorage.removeItem('saved_patient_name');
           }
-
           document.getElementById('authOverlay').style.display = 'none';
           document.getElementById('appContent').classList.remove('hidden');
           document.getElementById('welcomeUser').innerText = `أهلاً بك يا ${currentPatientName} 💚`;
           
           loadFromLocalStorage();
           syncFromServerToLocal();
-
           renderCalendar();
           selectDate(today);
         } else {
@@ -651,7 +725,6 @@
           localStorage.setItem('saved_patient_code', currentCode);
           localStorage.setItem('saved_patient_name', currentPatientName);
         }
-
         document.getElementById('authOverlay').style.display = 'none';
         document.getElementById('appContent').classList.remove('hidden');
         document.getElementById('welcomeUser').innerText = `أهلاً بك 💚 (وضع عدم الاتصال)`;
@@ -663,20 +736,20 @@
         btn.innerText = "دخول للمتابعة";
       }
     }
-
     function logout() {
       localStorage.removeItem('saved_patient_code');
       localStorage.removeItem('saved_patient_name');
-
       currentCode = "";
       currentPatientName = "";
       state.records = {};
+      state.reportSelectedKeys = [];
+      state.reportSelectionInitialized = false;
+      state.reportRange = 'last7';
       document.getElementById('userCode').value = "";
       document.getElementById('appContent').classList.add('hidden');
       document.getElementById('authOverlay').style.display = 'flex';
       document.getElementById('loginError').classList.add('hidden');
     }
-
     async function syncFromServerToLocal() {
       try {
         const response = await fetch(`${WEB_APP_URL}?token=${SECRET_TOKEN}&action=getData&code=${encodeURIComponent(currentCode)}`);
@@ -700,7 +773,6 @@
         }
       } catch (err) {}
     }
-
     async function sendRecordToServer(dateK, formData) {
       try {
         await fetch(WEB_APP_URL, {
@@ -714,11 +786,9 @@
         });
       } catch (error) {}
     }
-
     function renderCalendar() {
       const cal = document.getElementById('calendar');
       cal.innerHTML = '';
-
       const totalDaysShown = 7;
       const baseDate = new Date(state.viewAnchorDate);
       const dates = [];
@@ -727,15 +797,12 @@
         d.setDate(baseDate.getDate() + i);
         dates.push(d);
       }
-
       const selectedKey = dateKey(state.selectedDate);
-
       dates.forEach((date) => {
         const key = dateKey(date);
         const isDone = !!state.records[key] && Object.values(state.records[key]).some(v => Array.isArray(v) ? v.length > 0 : !!v);
         const isSelected = (key === selectedKey);
         const isToday = (key === dateKey(today));
-
         const btn = document.createElement('button');
         btn.type = 'button';
         
@@ -749,61 +816,47 @@
           btn.className = 'flex flex-col items-center justify-center p-1.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 transition-all';
           btn.style.background = '#FFFFFF';
         }
-
         btn.innerHTML = `
           <span class="text-[9px] font-bold opacity-90 mb-0.5 pointer-events-none">${weekdays[date.getDay()]}</span>
           <span class="text-xs font-black pointer-events-none">${date.getDate()}</span>
           <span class="w-1 h-1 rounded-full mt-1 ${isDone ? (isSelected ? 'bg-white' : 'bg-[#C93A8C]') : 'bg-transparent'} pointer-events-none"></span>
         `;
-
         btn.addEventListener('click', (e) => {
           e.preventDefault();
           selectDate(date);
         });
-
         cal.appendChild(btn);
       });
-
       document.getElementById('weekRangeIndicator').textContent = `${formatDate(state.selectedDate)}`;
-      const totalSavedDays = Object.keys(state.records).filter(k => {
-        const r = state.records[k];
-        return r && Object.values(r).some(v => Array.isArray(v) ? v.length > 0 : !!v);
-      }).length;
+      const totalSavedDays = getSavedRecordKeys().length;
       document.getElementById('completedCount').textContent = `${totalSavedDays} أيام مسجلة`;
     }
-
     function getFormData() {
       const form = document.getElementById('dailyForm');
       const data = {
         otherDifficulty: document.getElementById('otherDifficulty').value.trim(),
         dailyNotes: document.getElementById('dailyNotes').value.trim()
       };
-
       ['water', 'activity', 'meals', 'protein', 'sweets', 'sleep'].forEach(name => {
         const checked = form.querySelector(`input[name="${name}"]:checked`);
         data[name] = checked ? checked.value : '';
       });
-
       data.difficulty = [...form.querySelectorAll('input[name="difficulty"]:checked')].map(el => el.value);
       return data;
     }
-
     function fillForm(data = {}) {
       document.getElementById('otherDifficulty').value = data.otherDifficulty || '';
       document.getElementById('dailyNotes').value = data.dailyNotes || '';
-
       ['water', 'activity', 'meals', 'protein', 'sweets', 'sleep'].forEach(name => {
         const savedVal = String(data[name] || "").trim();
         document.querySelectorAll(`input[name="${name}"]`).forEach(el => {
           el.checked = (String(el.value).trim() === savedVal);
         });
       });
-
       const savedDifficulties = Array.isArray(data.difficulty) ? data.difficulty.map(s => String(s).trim()) : [];
       document.querySelectorAll('input[name="difficulty"]').forEach(el => {
         el.checked = savedDifficulties.includes(String(el.value).trim());
       });
-
       updateOtherDifficultyVisibility();
       document.getElementById('reportBox').classList.add('hidden');
       
@@ -817,19 +870,16 @@
         statusEl.className = 'text-xs font-bold px-2.5 py-0.5 rounded-xl bg-amber-50 text-amber-700 border border-amber-200';
       }
     }
-
     function selectDate(date) {
       state.selectedDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
       document.getElementById('selectedDateLabel').textContent = formatDate(state.selectedDate);
       fillForm(state.records[dateKey(state.selectedDate)] || {});
       renderCalendar();
     }
-
     function updateOtherDifficultyVisibility() {
       const otherCheckbox = document.querySelector('input[name="difficulty"][value="سبب آخر"]');
       const wrap = document.getElementById('otherDifficultyWrap');
       wrap.classList.toggle('hidden', !otherCheckbox.checked);
-
       const noneCheckbox = document.querySelector('input[name="difficulty"][value="لم أواجه صعوبات"]');
       if (noneCheckbox && noneCheckbox.checked) {
         document.querySelectorAll('input[name="difficulty"]').forEach(el => {
@@ -838,11 +888,9 @@
         wrap.classList.add('hidden');
       }
     }
-
     document.querySelectorAll('input[name="difficulty"]').forEach(el => {
       el.addEventListener('change', updateOtherDifficultyVisibility);
     });
-
     document.getElementById('saveDayBtn').addEventListener('click', () => {
       const key = dateKey(state.selectedDate);
       const formData = getFormData();
@@ -859,15 +907,12 @@
         statusEl.textContent = 'تم الحفظ ✓';
         statusEl.className = 'text-xs font-bold px-2.5 py-0.5 rounded-xl bg-teal-50 text-teal-700 border border-teal-200';
       }, 2000);
-
       sendRecordToServer(key, formData);
     });
-
     document.getElementById('prepareReportBtn').addEventListener('click', () => {
       const d = getFormData();
       document.getElementById('cardDateSubtitle').textContent = formatDate(state.selectedDate);
       document.getElementById('cardPatientName').textContent = currentPatientName;
-
       const badgesGrid = document.getElementById('dailyVisualBadges');
       badgesGrid.innerHTML = `
         <div class="bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs flex flex-col justify-between">
@@ -895,7 +940,6 @@
           <span class="text-xs font-black text-[#107EAF] mt-0.5">${d.sleep || 'لم يسجل'}</span>
         </div>
       `;
-
       let diffDisplayStr = '';
       if (d.difficulty && d.difficulty.length > 0) {
         let listWithoutOther = d.difficulty.filter(item => item !== 'سبب آخر');
@@ -907,7 +951,6 @@
         }
         diffDisplayStr = parts.join('، ');
       }
-
       const diffWrap = document.getElementById('dailyCardDifficultyWrap');
       const diffText = document.getElementById('dailyCardDifficultyText');
       if (diffWrap && diffText) {
@@ -918,7 +961,6 @@
           diffWrap.classList.add('hidden');
         }
       }
-
       const notesWrap = document.getElementById('dailyCardNotesWrap');
       const notesText = document.getElementById('dailyCardNotesText');
       if (d.dailyNotes) {
@@ -927,12 +969,10 @@
       } else {
         notesWrap.classList.add('hidden');
       }
-
       const reportBox = document.getElementById('reportBox');
       reportBox.classList.remove('hidden');
       reportBox.scrollIntoView({ behavior: 'smooth' });
     });
-
     function wrapCanvasText(ctx, text, maxWidth) {
       const result = [];
       const paragraphs = String(text ?? '').split(/\r?\n/);
@@ -960,7 +1000,6 @@
       }
       return result.length ? result : [''];
     }
-
      async function captureDailyCardCanvas() {
       try {
         const d = getFormData();
@@ -978,7 +1017,6 @@
           diffCanvasText = parts.join('، ');
         }
         const hasDifficulty = diffCanvasText !== '';
-
         const notesText = d.dailyNotes || '';
         const hasNotes = notesText.trim() !== '';
         const textMeasureCanvas = document.createElement('canvas');
@@ -986,7 +1024,6 @@
         textMeasureCtx.font = '400 9px "Tajawal", sans-serif';
         const diffLines = hasDifficulty ? wrapCanvasText(textMeasureCtx, diffCanvasText, 350) : [];
         const notesLines = hasNotes ? wrapCanvasText(textMeasureCtx, notesText, 350) : [];
-
         const canvas = document.createElement('canvas');
         const width = 420; 
         let baseHeight = 242;
@@ -999,7 +1036,6 @@
         
         const ctx = canvas.getContext('2d');
         ctx.scale(2, 2);
-
         ctx.fillStyle = '#FFFFFF';
         ctx.strokeStyle = '#F0D4E4';
         ctx.lineWidth = 1.5;
@@ -1008,9 +1044,7 @@
         ctx.roundRect(8, 8, width - 16, height - 16, 14);
         ctx.fill();
         ctx.stroke();
-
         ctx.direction = 'rtl';
-
         const iconW = 26; 
         const iconH = 26; 
         const iconX = width - 42 - (iconW / 2);
@@ -1024,23 +1058,18 @@
         ctx.beginPath();
         ctx.roundRect(iconX, iconY, iconW, iconH, 8);
         ctx.fill();
-
         ctx.font = '11px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('🌿', iconX + (iconW / 2), iconY + (iconH / 2) + 1);
-
         ctx.textAlign = 'right';
         ctx.textBaseline = 'alphabetic';
-
         ctx.fillStyle = '#762454';
         ctx.font = '900 12px "Tajawal", sans-serif';
         ctx.fillText('بطاقة إنجاز اليوم', width - 72, 30);
-
         ctx.fillStyle = '#107EAF';
         ctx.font = '700 10px "Tajawal", sans-serif';
         ctx.fillText(dateText, width - 72, 45);
-
         ctx.save();
         ctx.font = '800 8.5px "Tajawal", sans-serif';
         const patientBadgeText = currentPatientName;
@@ -1049,7 +1078,6 @@
         const badgeY = 22;
         const badgeW = textWidth + 16;
         const badgeH = 24;
-
         ctx.fillStyle = '#FFF5F9';
         ctx.strokeStyle = '#FAD2E1';
         ctx.lineWidth = 1;
@@ -1057,20 +1085,17 @@
         ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 12);
         ctx.fill();
         ctx.stroke();
-
         ctx.fillStyle = '#C93A8C';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(patientBadgeText, badgeX + (badgeW / 2), badgeY + (badgeH / 2) + 1);
         ctx.restore();
-
         ctx.strokeStyle = '#FBEAF3';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.moveTo(22, 58);
         ctx.lineTo(width - 22, 58);
         ctx.stroke();
-
         const items = [
           { label: '💧 المياه', val: d.water || 'لم يسجل', color: '#107EAF' },
           { label: '🏃 النشاط', val: d.activity || 'لم يسجل', color: '#C93A8C' },
@@ -1079,20 +1104,17 @@
           { label: '🍫 الحلويات', val: d.sweets || 'لم يسجل', color: '#D97706' },
           { label: '😴 النوم', val: d.sleep || 'لم يسجل', color: '#107EAF' }
         ];
-
         let startX = width - 22;
         let startY = 70;
         let boxWidth = 118;
         let boxHeight = 46;
         let gapX = 10;
         let gapY = 8;
-
         items.forEach((item, index) => {
           let col = index % 3;
           let row = Math.floor(index / 3);
           let x = startX - boxWidth - (col * (boxWidth + gapX));
           let y = startY + row * (boxHeight + gapY);
-
           ctx.fillStyle = '#FAFAFC';
           ctx.strokeStyle = '#E2E8F0';
           ctx.lineWidth = 1;
@@ -1101,19 +1123,15 @@
           ctx.roundRect(x, y, boxWidth, boxHeight, 10);
           ctx.fill();
           ctx.stroke();
-
           ctx.textAlign = 'right';
           ctx.fillStyle = '#94A3B8';
           ctx.font = '700 8.5px "Tajawal", sans-serif';
           ctx.fillText(item.label, x + boxWidth - 10, y + 16);
-
           ctx.fillStyle = item.color;
           ctx.font = '900 10.5px "Tajawal", sans-serif';
           ctx.fillText(item.val, x + boxWidth - 10, y + 32);
         });
-
         let currentYOffset = startY + (2 * (boxHeight + gapY)) + 6;
-
         if (hasDifficulty) {
           ctx.fillStyle = '#FFFBFA';
           ctx.strokeStyle = '#FEE2E2';
@@ -1122,19 +1140,15 @@
           ctx.roundRect(22, currentYOffset, width - 44, difficultyBoxHeight, 10);
           ctx.fill();
           ctx.stroke();
-
           ctx.textAlign = 'right';
           ctx.fillStyle = '#DC2626';
           ctx.font = '700 9px "Tajawal", sans-serif';
           ctx.fillText('⚠️ الصعوبات:', width - 32, currentYOffset + 14);
-
           ctx.fillStyle = '#334155';
           ctx.font = '400 9px "Tajawal", sans-serif';
           diffLines.forEach((line, lineIndex) => ctx.fillText(line, width - 32, currentYOffset + 25 + lineIndex * 12));
-
           currentYOffset += difficultyBoxHeight + 6;
         }
-
         if (hasNotes) {
           let notesBoxHeight = Math.max(38, 28 + notesLines.length * 12);
           
@@ -1144,12 +1158,10 @@
           ctx.roundRect(22, currentYOffset, width - 44, notesBoxHeight, 10);
           ctx.fill();
           ctx.stroke();
-
           ctx.textAlign = 'right';
           ctx.fillStyle = '#762454';
           ctx.font = '700 9px "Tajawal", sans-serif';
           ctx.fillText('📝 ملاحظاتك:', width - 32, currentYOffset + 15);
-
           ctx.fillStyle = '#334155';
           ctx.font = '400 9px "Tajawal", sans-serif';
           
@@ -1158,14 +1170,12 @@
             ctx.fillText(line, width - 32, lineY);
           });
         }
-
         return canvas;
       } catch (err) {
         console.error("Canvas Error:", err);
         throw err;
       }
     }
-
     document.getElementById('downloadDailyImageBtn').addEventListener('click', async () => {
       document.getElementById('shareNote').textContent = 'جاري تصدير الصورة...';
       try {
@@ -1184,7 +1194,6 @@
         document.getElementById('shareNote').textContent = 'تعذر تصدير الصورة.';
       }
     });
-
     document.getElementById('shareBtn').addEventListener('click', async () => {
       document.getElementById('shareNote').textContent = 'جاري تجهيز الصورة للمشاركة...';
       try {
@@ -1193,7 +1202,6 @@
         const month = String(state.selectedDate.getMonth() + 1).padStart(2, '0');
         const day = String(state.selectedDate.getDate()).padStart(2, '0');
         const fileName = `تقرير-${currentPatientName}-${year}-${month}-${day}.png`;
-
         const blob = await new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('تعذر إنشاء الصورة')), 'image/png'));
         const file = new File([blob], fileName, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -1211,38 +1219,110 @@
         document.getElementById('shareNote').textContent = 'تعذرت المشاركة المباشرة.';
       }
     });
-
-// --- سجل المتابعة الأسبوعي والنافذة المنبثقة ---
-    document.getElementById('openJournalBookBtn').addEventListener('click', () => {
-      const savedKeys = Object.keys(state.records).sort();
-      document.getElementById('bookTitleRange').textContent = `سجل المتابعة لـ ${currentPatientName} (${savedKeys.length} يوم)`;
-
-      let totalLoggedDays = savedKeys.length;
-      let totalWaterML = 0;
+    function updateReportSelectionCount() {
+      const periodKeys = getFilteredReportKeys();
+      const selectedInPeriod = getSelectedReportKeysInCurrentRange().length;
+      const periodCount = periodKeys.length;
+      document.getElementById('reportSummaryCount').textContent =
+        `المحدد ضمن الفترة: ${selectedInPeriod} من ${periodCount}`;
+    }
+    function renderReportDayChoices() {
+      const container = document.getElementById('reportDayChoices');
+      const choiceKeys = getReportDayChoiceKeys();
+      const savedKeys = new Set(getSavedRecordKeys());
+      const selectedKeys = new Set(getSelectedReportKeys());
+      container.innerHTML = '';
+      document.getElementById('reportRangeSelect').value = state.reportRange;
+      if (choiceKeys.length === 0) {
+        const message = document.createElement('p');
+        message.className = 'w-full text-center text-[10px] text-slate-400 font-bold py-2';
+        message.textContent = 'لا توجد أيام مسجلة حتى الآن.';
+        container.appendChild(message);
+        updateReportSelectionCount();
+        return;
+      }
+      choiceKeys.forEach(key => {
+        const parts = key.split('-').map(Number);
+        const date = new Date(parts[0], parts[1] - 1, parts[2]);
+        const isSaved = savedKeys.has(key);
+        const isSelected = selectedKeys.has(key);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.reportDay = key;
+        button.disabled = !isSaved;
+        button.title = formatDate(date);
+        button.setAttribute('aria-pressed', String(isSelected));
+        button.style.flex = '0 0 calc((100% - 24px) / 7)';
+        if (isSelected) {
+          button.className = 'flex flex-col items-center justify-center min-w-0 p-1 rounded-xl border border-transparent text-white shadow-md transition-all';
+          button.style.background = 'linear-gradient(135deg, #C93A8C 0%, #107EAF 100%)';
+        } else if (isSaved) {
+          button.className = 'flex flex-col items-center justify-center min-w-0 p-1 rounded-xl border border-[#C93A8C]/30 text-[#762454] transition-all';
+          button.style.background = '#FBEAF3';
+        } else {
+          button.className = 'flex flex-col items-center justify-center min-w-0 p-1 rounded-xl border border-slate-200 text-slate-400 cursor-not-allowed';
+          button.style.background = '#FFFFFF';
+        }
+        button.innerHTML = `
+          <span class="text-[7px] font-bold opacity-90 mb-0.5 pointer-events-none whitespace-nowrap">${weekdays[date.getDay()]}</span>
+          <span class="text-[11px] font-black pointer-events-none">${date.getDate()}</span>
+          <span class="w-1 h-1 rounded-full mt-1 ${isSaved ? (isSelected ? 'bg-white' : 'bg-[#C93A8C]') : 'bg-transparent'} pointer-events-none"></span>
+        `;
+        container.appendChild(button);
+      });
+      updateReportSelectionCount();
+    }
+    function getDifficultyDisplayText(record) {
+      const difficulties = Array.isArray(record.difficulty) ? record.difficulty : [];
+      return difficulties.map(item => {
+        if (item === 'سبب آخر' && record.otherDifficulty) {
+          return `سبب آخر: ${record.otherDifficulty}`;
+        }
+        return String(item);
+      }).join('، ');
+    }
+    function getReportPatientName() {
+      const name = typeof currentPatientName === 'undefined'
+        ? ''
+        : String(currentPatientName || '').trim();
+      return name || 'مريض';
+    }
+    function getReportDifficultyDisplayText(rec = {}) {
+      const difficulties = Array.isArray(rec.difficulty) ? rec.difficulty : [];
+      const parts = difficulties.filter(item => item !== 'سبب آخر');
+      if (difficulties.includes('سبب آخر')) {
+        parts.push(rec.otherDifficulty ? `سبب آخر: ${rec.otherDifficulty}` : 'سبب آخر');
+      }
+      return parts.join('، ');
+    }
+    function renderWeeklyReport() {
+      const allKeys = getSavedRecordKeys();
+      const selectedKeys = getSelectedReportKeys();
       const container = document.getElementById('bookPagesContainer');
       container.innerHTML = '';
-
-      if (savedKeys.length === 0) {
+      document.getElementById('bookTitleRange').textContent =
+        `سجل المتابعة لـ ${getReportPatientName()} (${selectedKeys.length} يوم)`;
+      if (allKeys.length === 0) {
         container.innerHTML = `
           <div class="text-center py-8 text-slate-400 text-xs font-bold">
             لم تقومي بتسجيل أي أيام حتى الآن. ابدئي بحفظ بيانات أي يوم! 💚
           </div>
         `;
+      } else if (selectedKeys.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 text-slate-400 text-xs font-bold">
+            لم يتم اختيار أي أيام. اختاري أيام التقرير من الأعلى.
+          </div>
+        `;
       } else {
-        savedKeys.forEach((key) => {
-          const rec = state.records[key];
-          const parts = key.split('-');
+        selectedKeys.forEach((key) => {
+          const rec = state.records[key] || {};
+          const parts = key.split('-').map(Number);
           const date = new Date(parts[0], parts[1] - 1, parts[2]);
-          
-          if (rec.water) {
-            const ml = parseInt(rec.water);
-            if (!isNaN(ml)) totalWaterML += ml;
-          }
-
           const dayName = weekdays[date.getDay()];
+          const difficultyText = getReportDifficultyDisplayText(rec);
           const pageCard = document.createElement('div');
-          pageCard.className = `p-3.5 rounded-xl border bg-white border-[#C93A8C]/30 shadow-xs space-y-2`;
-
+          pageCard.className = 'p-3.5 rounded-xl border bg-white border-[#C93A8C]/30 shadow-xs space-y-2';
           pageCard.innerHTML = `
             <div class="flex items-center justify-between border-b border-slate-100 pb-2">
               <div class="flex items-center gap-2">
@@ -1259,119 +1339,181 @@
               <div class="bg-[#FAFAFC] p-2 rounded-lg border border-slate-100"><span class="text-slate-400 block text-[9px]">🍫 الحلويات</span><strong class="text-amber-600">${rec.sweets || '-'}</strong></div>
               <div class="bg-[#FAFAFC] p-2 rounded-lg border border-slate-100"><span class="text-slate-400 block text-[9px]">😴 النوم</span><strong class="text-[#107EAF]">${rec.sleep || '-'}</strong></div>
             </div>
-            ${rec.difficulty && rec.difficulty.length > 0 ? `<div class="text-[10px] bg-amber-50/60 p-2 rounded-lg border border-amber-200 text-amber-800"><strong>🧩 الصعوبات:</strong> ${rec.difficulty.join('، ')} ${rec.otherDifficulty ? '(' + rec.otherDifficulty + ')' : ''}</div>` : ''}
+            ${difficultyText ? `<div class="text-[10px] bg-amber-50/60 p-2 rounded-lg border border-amber-200 text-amber-800"><strong>🧩 الصعوبات:</strong> ${difficultyText}</div>` : ''}
             ${rec.dailyNotes ? `<div class="text-[10px] bg-slate-50 p-2 rounded-lg border border-slate-200 text-slate-700 italic"><strong>📝 ملاحظات:</strong> ${rec.dailyNotes}</div>` : ''}
           `;
-
           container.appendChild(pageCard);
         });
       }
-
-      document.getElementById('bookStatDays').textContent = `${totalLoggedDays} يوم`;
-      document.getElementById('bookStatWater').textContent = `${totalWaterML.toLocaleString()} مل`;
-      document.getElementById('bookStatScore').textContent = totalLoggedDays > 0 ? 'نشط 🌟' : '0%';
-
+      updateReportSelectionCount();
+    }
+    function refreshReportSelection() {
+      state.reportSelectionInitialized = true;
+      saveReportSettings();
+      renderReportDayChoices();
+      renderWeeklyReport();
+    }
+    document.getElementById('reportRangeSelect').addEventListener('change', event => {
+      if (!VALID_REPORT_RANGES.includes(event.target.value)) return;
+      state.reportRange = event.target.value;
+      state.reportSelectionInitialized = true;
+      saveReportSettings();
+      renderReportDayChoices();
+      renderWeeklyReport();
+    });
+    document.getElementById('selectReportDaysBtn').addEventListener('click', () => {
+      const selected = new Set(getSelectedReportKeys());
+      getFilteredReportKeys().forEach(key => selected.add(key));
+      state.reportSelectedKeys = [...selected];
+      refreshReportSelection();
+    });
+    document.getElementById('clearReportDaysBtn').addEventListener('click', () => {
+      const periodKeys = new Set(getFilteredReportKeys());
+      state.reportSelectedKeys = getSelectedReportKeys()
+        .filter(key => !periodKeys.has(key));
+      refreshReportSelection();
+    });
+    document.getElementById('reportDayChoices').addEventListener('click', event => {
+      const button = event.target.closest('button[data-report-day]');
+      if (!button || button.disabled) return;
+      const selected = new Set(getSelectedReportKeys());
+      const key = button.dataset.reportDay;
+      if (selected.has(key)) {
+        selected.delete(key);
+      } else {
+        selected.add(key);
+      }
+      state.reportSelectedKeys = [...selected];
+      state.reportSelectionInitialized = true;
+      const container = document.getElementById('reportDayChoices');
+      const scrollPosition = container.scrollLeft;
+      saveReportSettings();
+      renderReportDayChoices();
+      container.scrollLeft = scrollPosition;
+      renderWeeklyReport();
+    });
+    document.getElementById('openJournalBookBtn').addEventListener('click', () => {
+      if (!state.reportSelectionInitialized) {
+        state.reportRange = 'last7';
+        state.reportSelectedKeys = getFilteredReportKeys();
+        state.reportSelectionInitialized = true;
+        saveReportSettings();
+      } else {
+        state.reportSelectedKeys = getSelectedReportKeys();
+      }
+      renderReportDayChoices();
+      renderWeeklyReport();
       document.getElementById('journalModal').classList.remove('hidden');
     });
-
     document.getElementById('closeJournalModal').addEventListener('click', () => {
       document.getElementById('journalModal').classList.add('hidden');
     });
-
-    // 1. دالة الرسم الأساسية (مصدر الحقيقة للتقرير)
-    async function generateWeeklyCanvas() {
-      const savedKeys = Object.keys(state.records).sort();
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      const journalModal = document.getElementById('journalModal');
+      if (!journalModal.classList.contains('hidden')) {
+        journalModal.classList.add('hidden');
+      }
+    });
+    // دالة رسم التقرير الأسبوعي؛ يمكن رسم صفحة واحدة منه عند إنشاء PDF
+    async function generateWeeklyCanvas(options = {}) {
+      const savedKeys = Array.isArray(options.selectedKeys)
+        ? options.selectedKeys
+        : getSelectedReportKeys();
       if (savedKeys.length === 0) return null;
-
+      const scaleFactor = Number.isFinite(options.scale) && options.scale > 0
+        ? options.scale
+        : 2;
+      const totalDays = Number.isFinite(options.totalDays)
+        ? options.totalDays
+        : savedKeys.length;
+      const showReportHeader = options.showReportHeader !== false;
+      const startDayNumber = Number.isFinite(options.startDayNumber) && options.startDayNumber > 0
+        ? Math.floor(options.startDayNumber)
+        : 1;
       const width = 420;
-      let totalHeight = 95;
-      
-      const processedDays = savedKeys.map(key => {
-        const rec = state.records[key];
+      let totalHeight = showReportHeader ? 95 : 30;
+      const processedDays = savedKeys.map((key, index) => {
+        const rec = state.records[key] || {};
         const parts = key.split('-');
         const date = new Date(parts[0], parts[1] - 1, parts[2]);
         const dayName = weekdays[date.getDay()];
         const dateStr = `${dayName} (${date.getDate()} ${monthNames[date.getMonth()]} ${date.getFullYear()})`;
-
-        let diffCanvasText = '';
-        if (rec.difficulty && rec.difficulty.length > 0) {
-          let listWithoutOther = rec.difficulty.filter(item => item !== 'سبب آخر');
-          let partsList = [...listWithoutOther];
-          if (rec.difficulty.includes('سبب آخر') && rec.otherDifficulty) {
-            partsList.push(`سبب آخر: ${rec.otherDifficulty}`);
-          } else if (rec.difficulty.includes('سبب آخر')) {
-            partsList.push('سبب آخر');
-          }
-          diffCanvasText = partsList.join('، ');
-        }
+        const diffCanvasText = getReportDifficultyDisplayText(rec);
         const hasDiff = diffCanvasText !== '';
-
         const notesText = rec.dailyNotes || '';
         const hasNotes = notesText.trim() !== '';
         const ctxTemp = document.createElement('canvas').getContext('2d');
+        if (!ctxTemp) {
+          throw new Error('تعذر تجهيز مساحة قياس النص');
+        }
         ctxTemp.font = '400 9px "Tajawal", sans-serif';
-        const diffLines = hasDiff ? wrapCanvasText(ctxTemp, diffCanvasText, 340) : [];
-        const notesLines = hasNotes ? wrapCanvasText(ctxTemp, notesText, 340) : [];
-
+        const diffLines = hasDiff
+          ? wrapCanvasText(ctxTemp, diffCanvasText, 340)
+          : [];
+        const notesLines = hasNotes
+          ? wrapCanvasText(ctxTemp, notesText, 340)
+          : [];
         let cardH = 175;
         if (hasDiff) cardH += Math.max(38, 27 + diffLines.length * 11);
         if (hasNotes) cardH += Math.max(38, 28 + notesLines.length * 11);
-
         totalHeight += cardH + 15;
-        return { rec, dateStr, diffCanvasText, hasDiff, diffLines, hasNotes, notesLines, cardH };
+        return {
+          rec,
+          dateStr,
+          hasDiff,
+          diffLines,
+          hasNotes,
+          notesLines,
+          cardH,
+          dayNumber: startDayNumber + index
+        };
       });
-
       totalHeight += 20;
-
       const canvas = document.createElement('canvas');
-      const scaleFactor = 2; 
       canvas.width = width * scaleFactor;
       canvas.height = totalHeight * scaleFactor;
-
       const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        throw new Error('تعذر إنشاء التقرير');
+      }
       ctx.scale(scaleFactor, scaleFactor);
-
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, width, totalHeight);
       ctx.direction = 'rtl';
-
-      ctx.fillStyle = '#762454';
-      ctx.font = '900 15px "Tajawal", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('🌟 تقرير المتابعة الأسبوعي 🌟', width / 2, 30);
-
-      const nameText = `اسم الحالة: ${currentPatientName || 'مريض'}`;
-      const separatorText = '   |   ';
-      const daysText = `إجمالي الأيام: ${savedKeys.length} أيام`;
-
-      ctx.font = '800 11px "Tajawal", sans-serif';
-      const totalTextWidth = ctx.measureText(nameText + separatorText + daysText).width;
-      let startXCoord = (width / 2) + (totalTextWidth / 2);
-
-      ctx.textAlign = 'right';
-      ctx.fillStyle = '#C93A8C';
-      ctx.fillText(nameText, startXCoord, 54);
-      startXCoord -= ctx.measureText(nameText).width;
-
-      ctx.fillStyle = '#94A3B8';
-      ctx.fillText(separatorText, startXCoord, 54);
-      startXCoord -= ctx.measureText(separatorText).width;
-
-      ctx.fillStyle = '#107EAF';
-      ctx.fillText(daysText, startXCoord, 54);
-
-      ctx.strokeStyle = '#FBEAF3';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(22, 68);
-      ctx.lineTo(width - 22, 68);
-      ctx.stroke();
-
-      let currentY = 82;
-
-      processedDays.forEach((dayData) => {
-        const { rec, dateStr, diffCanvasText, hasDiff, diffLines, hasNotes, notesLines, cardH } = dayData;
-
+      // عنوان التقرير الأصلي؛ يظهر في الصفحة الأولى فقط عند إنشاء PDF
+      if (showReportHeader) {
+        ctx.fillStyle = '#762454';
+        ctx.font = '900 15px "Tajawal", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('🌟 تقرير المتابعة الأسبوعي 🌟', width / 2, 30);
+        // اسم الحالة وعدد الأيام
+        const nameText = `الاسم: ${getReportPatientName()}`;
+        const separatorText = '   |   ';
+        const daysText = `إجمالي الأيام: ${totalDays} أيام`;
+        ctx.font = '800 11px "Tajawal", sans-serif';
+        const totalTextWidth = ctx.measureText(nameText + separatorText + daysText).width;
+        let startXCoord = (width / 2) + (totalTextWidth / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#C93A8C';
+        ctx.fillText(nameText, startXCoord, 54);
+        startXCoord -= ctx.measureText(nameText).width;
+        ctx.fillStyle = '#94A3B8';
+        ctx.fillText(separatorText, startXCoord, 54);
+        startXCoord -= ctx.measureText(separatorText).width;
+        ctx.fillStyle = '#107EAF';
+        ctx.fillText(daysText, startXCoord, 54);
+        ctx.strokeStyle = '#FBEAF3';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(22, 68);
+        ctx.lineTo(width - 22, 68);
+        ctx.stroke();
+      }
+      let currentY = showReportHeader ? 82 : 16;
+      processedDays.forEach(dayData => {
+        const { rec, dateStr, hasDiff, diffLines, hasNotes, notesLines, cardH, dayNumber } = dayData;
+        // إطار بطاقة اليوم
         ctx.fillStyle = '#FFFFFF';
         ctx.strokeStyle = '#F0D4E4';
         ctx.lineWidth = 1.5;
@@ -1379,37 +1521,30 @@
         ctx.roundRect(15, currentY, width - 30, cardH, 12);
         ctx.fill();
         ctx.stroke();
-
-        const iconW = 24; 
-        const iconH = 24; 
+        // المربع الرقمي بجوار اليوم
+        const iconW = 24;
+        const iconH = 24;
         const iconX = width - 35 - (iconW / 2);
         const iconY = currentY + 26 - (iconH / 2);
-        
         const grad = ctx.createLinearGradient(iconX, iconY, iconX + iconW, iconY + iconH);
         grad.addColorStop(0, '#C93A8C');
         grad.addColorStop(1, '#107EAF');
-        
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.roundRect(iconX, iconY, iconW, iconH, 7);
         ctx.fill();
-
-        ctx.font = '10px sans-serif';
+        ctx.font = '900 10px "Tajawal", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('🌿', iconX + (iconW / 2), iconY + (iconH / 2) + 1);
-
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(String(dayNumber), iconX + (iconW / 2), iconY + (iconH / 2) + 1);
         ctx.textAlign = 'right';
         ctx.textBaseline = 'alphabetic';
-
-        ctx.fillStyle = '#762454';
-        ctx.font = '900 11px "Tajawal", sans-serif';
-        ctx.fillText('بطاقة إنجاز اليوم', width - 62, currentY + 22);
-
+        // التاريخ بدل عبارة بطاقة إنجاز اليوم
         ctx.fillStyle = '#107EAF';
-        ctx.font = '700 9.5px "Tajawal", sans-serif';
-        ctx.fillText(dateStr, width - 62, currentY + 36);
-
+        ctx.font = '800 10px "Tajawal", sans-serif';
+        ctx.fillText(dateStr, width - 62, currentY + 31);
+        // شارة مكتمل
         ctx.save();
         ctx.font = '800 8px "Tajawal", sans-serif';
         const badgeText = 'مكتمل ✓';
@@ -1417,7 +1552,6 @@
         const badgeY = currentY + 14;
         const badgeW = 60;
         const badgeH = 22;
-
         ctx.fillStyle = '#FFF5F9';
         ctx.strokeStyle = '#FAD2E1';
         ctx.lineWidth = 1;
@@ -1425,20 +1559,19 @@
         ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 11);
         ctx.fill();
         ctx.stroke();
-
         ctx.fillStyle = '#C93A8C';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(badgeText, badgeX + (badgeW / 2), badgeY + (badgeH / 2) + 1);
         ctx.restore();
-
+        // خط فاصل داخل البطاقة
         ctx.strokeStyle = '#FBEAF3';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(25, currentY + 48);
         ctx.lineTo(width - 25, currentY + 48);
         ctx.stroke();
-
+        // بيانات اليوم
         const items = [
           { label: '💧 المياه', val: rec.water || 'لم يسجل', color: '#107EAF' },
           { label: '🏃 النشاط', val: rec.activity || 'لم يسجل', color: '#C93A8C' },
@@ -1447,20 +1580,17 @@
           { label: '🍫 الحلويات', val: rec.sweets || 'لم يسجل', color: '#D97706' },
           { label: '😴 النوم', val: rec.sleep || 'لم يسجل', color: '#107EAF' }
         ];
-
-        let startX = width - 25;
-        let startYBox = currentY + 58;
-        let boxWidth = 116;
-        let boxHeight = 44;
-        let gapX = 8;
-        let gapY = 6;
-
+        const startX = width - 25;
+        const startYBox = currentY + 58;
+        const boxWidth = 116;
+        const boxHeight = 44;
+        const gapX = 8;
+        const gapY = 6;
         items.forEach((item, index) => {
-          let col = index % 3;
-          let row = Math.floor(index / 3);
-          let x = startX - boxWidth - (col * (boxWidth + gapX));
-          let y = startYBox + row * (boxHeight + gapY);
-
+          const col = index % 3;
+          const row = Math.floor(index / 3);
+          const x = startX - boxWidth - (col * (boxWidth + gapX));
+          const y = startYBox + row * (boxHeight + gapY);
           ctx.fillStyle = '#FAFAFC';
           ctx.strokeStyle = '#E2E8F0';
           ctx.lineWidth = 1;
@@ -1468,19 +1598,16 @@
           ctx.roundRect(x, y, boxWidth, boxHeight, 8);
           ctx.fill();
           ctx.stroke();
-
           ctx.textAlign = 'right';
           ctx.fillStyle = '#94A3B8';
           ctx.font = '700 8px "Tajawal", sans-serif';
           ctx.fillText(item.label, x + boxWidth - 8, y + 15);
-
           ctx.fillStyle = item.color;
           ctx.font = '900 10px "Tajawal", sans-serif';
           ctx.fillText(item.val, x + boxWidth - 8, y + 30);
         });
-
         let innerOffset = startYBox + (2 * (boxHeight + gapY)) + 4;
-
+        // الصعوبات
         if (hasDiff) {
           ctx.fillStyle = '#FFFBFA';
           ctx.strokeStyle = '#FEE2E2';
@@ -1489,48 +1616,197 @@
           ctx.roundRect(25, innerOffset, width - 50, diffBoxH, 8);
           ctx.fill();
           ctx.stroke();
-
           ctx.textAlign = 'right';
           ctx.fillStyle = '#DC2626';
           ctx.font = '700 8.5px "Tajawal", sans-serif';
           ctx.fillText('⚠️ الصعوبات:', width - 35, innerOffset + 13);
-
           ctx.fillStyle = '#334155';
           ctx.font = '400 8.5px "Tajawal", sans-serif';
-          diffLines.forEach((line, lineIndex) => ctx.fillText(line, width - 35, innerOffset + 23 + lineIndex * 11));
-
+          diffLines.forEach((line, lineIndex) => {
+            ctx.fillText(line, width - 35, innerOffset + 23 + lineIndex * 11);
+          });
           innerOffset += diffBoxH + 6;
         }
-
+        // الملاحظات
         if (hasNotes) {
-          let notesBoxH = Math.max(34, 24 + notesLines.length * 11);
+          const notesBoxH = Math.max(34, 24 + notesLines.length * 11);
           ctx.fillStyle = '#FAFAFC';
           ctx.strokeStyle = '#CBD5E1';
           ctx.beginPath();
           ctx.roundRect(25, innerOffset, width - 50, notesBoxH, 8);
           ctx.fill();
           ctx.stroke();
-
           ctx.textAlign = 'right';
           ctx.fillStyle = '#762454';
           ctx.font = '700 8.5px "Tajawal", sans-serif';
           ctx.fillText('📝 ملاحظاتك:', width - 35, innerOffset + 13);
-
           ctx.fillStyle = '#334155';
           ctx.font = '400 8.5px "Tajawal", sans-serif';
           notesLines.forEach((line, lineIndex) => {
-            let lineY = innerOffset + 24 + (lineIndex * 11);
-            ctx.fillText(line, width - 35, lineY);
+            ctx.fillText(line, width - 35, innerOffset + 24 + (lineIndex * 11));
           });
         }
-
         currentY += cardH + 15;
       });
-
       return canvas;
     }
-
-    // 2. زر التحميل كصورة (بأعلى جودة PNG 1.0)
+    // حساب ارتفاع كل بطاقة لتقسيمها على صفحات PDF
+    function estimateWeeklyPdfCardHeight(record = {}) {
+      const diffText = getReportDifficultyDisplayText(record);
+      const hasDiff = diffText !== '';
+      const notesText = record.dailyNotes || '';
+      const hasNotes = notesText.trim() !== '';
+      const ctxTemp = document.createElement('canvas').getContext('2d');
+      if (!ctxTemp) return 175;
+      ctxTemp.font = '400 9px "Tajawal", sans-serif';
+      const diffLines = hasDiff ? wrapCanvasText(ctxTemp, diffText, 340) : [];
+      const notesLines = hasNotes ? wrapCanvasText(ctxTemp, notesText, 340) : [];
+      let cardHeight = 175;
+      if (hasDiff) {
+        cardHeight += Math.max(38, 27 + diffLines.length * 11);
+      }
+      if (hasNotes) {
+        cardHeight += Math.max(38, 28 + notesLines.length * 11);
+      }
+      return cardHeight;
+    }
+    function splitWeeklyReportKeysForPdf(keys) {
+      const maxPageContentHeight = 950;
+      const maxDaysPerPage = 4;
+      const firstPageReservedHeight = 115;
+      const laterPageReservedHeight = 50;
+      const pages = [];
+      let currentPage = [];
+      let currentPageHeight = firstPageReservedHeight;
+      keys.forEach(key => {
+        const record = state.records[key] || {};
+        const itemHeight = estimateWeeklyPdfCardHeight(record) + 15;
+        if (
+          currentPage.length > 0 &&
+          (
+            currentPage.length >= maxDaysPerPage ||
+            currentPageHeight + itemHeight > maxPageContentHeight
+          )
+        ) {
+          pages.push(currentPage);
+          currentPage = [];
+          currentPageHeight = laterPageReservedHeight;
+        }
+        currentPage.push(key);
+        currentPageHeight += itemHeight;
+      });
+      if (currentPage.length > 0) {
+        pages.push(currentPage);
+      }
+      return pages;
+    }
+    function canvasToPngBlob(canvas) {
+      return new Promise((resolve, reject) => {
+        if (typeof canvas.toBlob !== 'function') {
+          reject(new Error('المتصفح لا يدعم تصدير صفحات PDF'));
+          return;
+        }
+        canvas.toBlob(blob => {
+          if (blob) {
+            resolve(blob);
+          } else {
+            reject(new Error('تعذر إنشاء صورة صفحة PDF'));
+          }
+        }, 'image/png');
+      });
+    }
+    async function blobToUint8Array(blob) {
+      if (typeof blob.arrayBuffer === 'function') {
+        return new Uint8Array(await blob.arrayBuffer());
+      }
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (!(reader.result instanceof ArrayBuffer)) {
+            reject(new Error('تعذر قراءة بيانات صفحة PDF'));
+            return;
+          }
+          resolve(new Uint8Array(reader.result));
+        };
+        reader.onerror = () => {
+          reject(reader.error || new Error('تعذر قراءة بيانات صفحة PDF'));
+        };
+        reader.readAsArrayBuffer(blob);
+      });
+    }
+    async function generateWeeklyPdfBlob() {
+      const selectedKeys = getSelectedReportKeys();
+      if (selectedKeys.length === 0) return null;
+      if (!window.jspdf || typeof window.jspdf.jsPDF !== 'function') {
+        throw new Error('مكتبة إنشاء PDF غير متاحة');
+      }
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      const pages = splitWeeklyReportKeysForPdf(selectedKeys);
+      const pdf = new window.jspdf.jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: [105, 148],
+        compress: true
+      });
+      pdf.setProperties({
+        title: `سجل المتابعة لـ ${getReportPatientName()}`,
+        subject: 'تقرير المتابعة الأسبوعي'
+      });
+      const pageWidthMm = 105;
+      const marginMm = 3;
+      const imageWidthMm = pageWidthMm - marginMm * 2;
+      const minimumPageHeightMm = 148;
+      let hasAddedPage = false;
+      for (let pageIndex = 0; pageIndex < pages.length; pageIndex++) {
+        const isFirstPage = pageIndex === 0;
+        const startDayNumber = pages
+          .slice(0, pageIndex)
+          .reduce((count, page) => count + page.length, 0) + 1;
+        const canvas = await generateWeeklyCanvas({
+          selectedKeys: pages[pageIndex],
+          scale: 2.5,
+          totalDays: selectedKeys.length,
+          showReportHeader: isFirstPage,
+          startDayNumber
+        });
+        if (!canvas) continue;
+        try {
+          const imageHeightMm = canvas.height * imageWidthMm / canvas.width;
+          const pageHeightMm = Math.max(
+            minimumPageHeightMm,
+            imageHeightMm + marginMm * 2
+          );
+          if (hasAddedPage) {
+            pdf.addPage([pageWidthMm, pageHeightMm], 'portrait');
+          } else {
+            pdf.internal.pageSize.setWidth(pageWidthMm);
+            pdf.internal.pageSize.setHeight(pageHeightMm);
+          }
+          hasAddedPage = true;
+          const pageBlob = await canvasToPngBlob(canvas);
+          const imageBytes = await blobToUint8Array(pageBlob);
+          pdf.addImage(
+            imageBytes,
+            'PNG',
+            marginMm,
+            marginMm,
+            imageWidthMm,
+            imageHeightMm,
+            `weekly-report-page-${pageIndex + 1}`,
+            'FAST'
+          );
+        } finally {
+          // تحرير ذاكرة صورة الصفحة قبل تجهيز الصفحة التالية.
+          canvas.width = 1;
+          canvas.height = 1;
+        }
+      }
+      if (!hasAddedPage) return null;
+      return pdf.output('blob');
+    }
+    // زر حفظ التقرير كصورة PNG؛ يظل كما هو
     document.getElementById('downloadBookImageBtn').addEventListener('click', async () => {
       document.getElementById('bookShareNote').textContent = 'جاري تصدير السجل كصورة...';
       try {
@@ -1545,69 +1821,77 @@
         link.click();
         document.getElementById('bookShareNote').textContent = 'تم تحميل السجل كصورة بنجاح! ✓';
       } catch (err) {
+        console.error('تعذر تصدير صورة التقرير:', err);
         document.getElementById('bookShareNote').textContent = 'تعذر تصدير الصورة.';
       }
     });
-    
-  // 3. زر المشاركة (يولد PDF بطول التقرير بالكامل وبأعلى جودة وممنوع القطع)
-    document.getElementById('shareBookBtn').addEventListener('click', async () => {
-      document.getElementById('bookShareNote').textContent = 'جاري تجهيز تقرير الـ PDF بالكامل...';
+
+// زر مشاركة التقرير كـ PDF
+document.getElementById('shareBookBtn').addEventListener('click', async () => {
+  const note = document.getElementById('bookShareNote');
+  note.textContent = 'جاري تجهيز تقرير PDF للمشاركة...';
+
+  try {
+    const pdfBlob = await generateWeeklyPdfBlob();
+
+    if (!pdfBlob) {
+      note.textContent = 'لا توجد أيام مسجلة للمشاركة.';
+      return;
+    }
+
+    const fileName = 'سجل-المتابعة-الأسبوعي.pdf';
+    const file = new File([pdfBlob], fileName, {
+      type: 'application/pdf'
+    });
+
+    if (
+      navigator.share &&
+      navigator.canShare &&
+      navigator.canShare({ files: [file] })
+    ) {
       try {
-        const canvas = await generateWeeklyCanvas();
-        if (!canvas) {
-          document.getElementById('bookShareNote').textContent = 'لا توجد أيام مسجلة للمشاركة.';
+        await navigator.share({
+          files: [file],
+          title: `سجل المتابعة لـ ${getReportPatientName()}`,
+          text: `تقرير المتابعة الأسبوعي لـ ${getReportPatientName()} 💚`
+        });
+
+        note.textContent = 'تمت المشاركة بنجاح! ✓';
+        return;
+      } catch (shareError) {
+        if (shareError && shareError.name === 'AbortError') {
+          note.textContent = 'تم إلغاء المشاركة.';
           return;
         }
 
-        const { jsPDF } = window.jspdf;
-        const imgData = canvas.toDataURL('image/png', 1.0);
-
-        // ضبط عرض الصفحة على A4 وتمديد الطول تلقائياً حسب حجم التقرير الفعلي
-        const imgWidthMm = 210; 
-        const imgHeightMm = (canvas.height * imgWidthMm) / canvas.width;
-
-        const pdf = new jsPDF({
-          orientation: 'p',
-          unit: 'mm',
-          format: [imgWidthMm, imgHeightMm]
-        });
-        
-        pdf.addImage(imgData, 'PNG', 0, 0, imgWidthMm, imgHeightMm);
-        
-        const pdfBlob = pdf.output('blob');
-        const file = new File([pdfBlob], 'سجل-المتابعة-الأسبوعي.pdf', { type: 'application/pdf' });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ 
-            files: [file], 
-            title: 'سجل المتابعة الأسبوعي', 
-            text: `تقرير المتابعة الأسبوعي لـ ${currentPatientName || 'مريض'} 💚` 
-          });
-          document.getElementById('bookShareNote').textContent = 'تم إرسال الـ PDF كاملاً بنجاح! ✓';
-        } else {
-          const link = document.createElement('a');
-          link.href = URL.createObjectURL(pdfBlob);
-          link.download = 'سجل-المتابعة-الأسبوعي.pdf';
-          link.click();
-          setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-          document.getElementById('bookShareNote').textContent = 'تم تحميل ملف الـ PDF كاملاً وبدقة كاملة ✓';
-        }
-
-      } catch (err) {
-        document.getElementById('bookShareNote').textContent = 'تعذرت المشاركة.';
+        console.warn('تعذرت المشاركة المباشرة؛ سيتم تنزيل ملف PDF.', shareError);
       }
-    });
+    }
+
+    const fileUrl = URL.createObjectURL(pdfBlob);
+    const link = document.createElement('a');
+    link.href = fileUrl;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(fileUrl), 30000);
+    note.textContent = 'تم حفظ التقرير بصيغة PDF، يمكنك مشاركته يدويًا.';
+  } catch (err) {
+    console.error('تعذر إنشاء ملف PDF:', err);
+    note.textContent = 'تعذر تجهيز ملف PDF للمشاركة.';
+  }
+});
       
     document.getElementById('prevDays').addEventListener('click', () => {
       state.viewAnchorDate.setDate(state.viewAnchorDate.getDate() - 7);
       renderCalendar();
     });
-
     document.getElementById('nextDays').addEventListener('click', () => {
       state.viewAnchorDate.setDate(state.viewAnchorDate.getDate() + 7);
       renderCalendar();
     });
-
     function initApp() {
       state.viewAnchorDate = new Date(today);
       state.viewAnchorDate.setDate(today.getDate() - 3);
